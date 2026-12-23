@@ -1,0 +1,30 @@
+docs/agents/triage-labels.md
+  s_fa9c4a7beae730::t_aa35d96243157b 1-15
+docs/agents/domain.md
+  s_fa9c4a7beae730::t_aa35d96243157b 1-14,17-53
+  s_fa9c4a7beae730::t_1495b042eec1ea 15-16
+docs/agents/issue-tracker.md
+  s_fa9c4a7beae730::t_aa35d96243157b 1-50
+AGENTS.md
+  s_fa9c4a7beae730::t_1495b042eec1ea 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "ccc4c9e3a8b8a83efa9cdeb3eae845f1668382b3",
+  "prompts": {},
+  "sessions": {
+    "s_fa9c4a7beae730": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a292-0d91-7270-a19d-012a30a1a527",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chumin.ct <chumin.ct@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1495b042eec1ea": 3,
+    "t_aa35d96243157b": 3
+  }
+}
