@@ -3764,6 +3764,15 @@ var WEB_READER_RULES = {
       "source": "miniflux"
     },
     {
+      "source": "local-rendered",
+      "fixedAt": "2026-12-24",
+      "domains": [
+        "daily.dev"
+      ],
+      "selector": "div.mb-5 > div[class*=\"markdown_\"]",
+      "browserOnly": true
+    },
+    {
       "domains": [
         "darkreading.com"
       ],
@@ -3840,6 +3849,15 @@ var WEB_READER_RULES = {
       "selector": "article",
       "source": "miniflux",
       "fixedAt": "2026-12-24"
+    },
+    {
+      "source": "local-rendered",
+      "fixedAt": "2026-12-24",
+      "domains": [
+        "infoworld.com"
+      ],
+      "selector": "section.foundry-layout-article",
+      "browserOnly": true
     },
     {
       "domains": [

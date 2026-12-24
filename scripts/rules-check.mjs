@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { extractHtml, loadRules } from '../src/node/adapter.js';
+import { matchRule } from '../src/core/rules.js';
 import { repoRoot } from '../src/node/vendor.js';
 
 const HEADERS = {
@@ -150,9 +151,14 @@ async function checkDomain(domain) {
     if (result.mode === 'selector') {
       return { domain, status: '命中', detail: result.textLength + ' 字符', sample: url };
     }
+    const matched = matchRule(rules, url);
     best = {
       domain,
-      status: result.mode === 'fallback' ? '规则腐化' : '规则未覆盖',
+      status: matched && matched.browserOnly
+        ? '需浏览器'
+        : result.mode === 'fallback'
+          ? '规则腐化'
+          : '规则未覆盖',
       detail: result.mode + ' / ' + result.textLength + ' 字符',
       sample: url
     };
@@ -195,7 +201,7 @@ const counts = rows.reduce((acc, row) => {
   return acc;
 }, {});
 console.log('');
-for (const status of ['命中', '规则腐化', '规则未覆盖', '反爬拦截', '无候选页', '抓取失败']) {
+for (const status of ['命中', '规则腐化', '规则未覆盖', '需浏览器', '反爬拦截', '无候选页', '抓取失败']) {
   if (counts[status]) {
     console.log(status + '：' + counts[status]);
   }
