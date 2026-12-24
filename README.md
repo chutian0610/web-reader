@@ -3,10 +3,10 @@
 给 AI Agent 用的「网页阅读模式」：把浏览器当前页面抽成干净的 Markdown 正文，
 等价于 Firefox 的阅读模式（Reader View）。
 
-核心是 `scripts/web-reader.js` —— 一个自包含的浏览器脚本，内置
-[Mozilla Readability](https://github.com/mozilla/readability)（正文识别）与
-[Turndown](https://github.com/mixmark-io/turndown)（HTML → Markdown），
-**运行时不访问任何网络**。
+对外只有一件东西：一个技能（`skills/web-reader/`）。它把一段自包含的脚本注入页面，
+脚本用 [Mozilla Readability](https://github.com/mozilla/readability) 识别正文、
+用 [Turndown](https://github.com/mixmark-io/turndown) 转成 Markdown，
+**运行时零网络依赖**。
 
 ## 为什么
 
@@ -14,64 +14,72 @@
 正文占比很低。改用阅读模式算法后，同一篇长文的 token 消耗通常下降一个量级，
 而且代码块、表格、标题层级都是结构化 Markdown。
 
-## 用法
+站点规则优先：命中规则的站点直接按规则取正文，结果由人工维护的选择器决定，
+不随启发式漂移；规则抽不出东西时回退到通用识别并明确告警。
 
-见 [`SKILL.md`](SKILL.md)。一句话版本：
+## 安装
 
 ```bash
-cp scripts/web-reader.js "$TMPDIR/web-reader.js"
+npx skills add <owner>/web-reader --skill web-reader -a codex -g
 ```
 
-```json
-{
-  "tool": "evaluate_script",
-  "arguments": {
-    "pageId": 1,
-    "format": "script",
-    "sourcePath": "$TMPDIR/web-reader.js"
-  }
-}
+或本地软链（改代码即时生效）：
+
+```bash
+ln -s "$PWD/skills/web-reader" ~/.agents/skills/web-reader
 ```
 
-返回的 JSON 里 `markdown` 字段就是正文。其它浏览器工具（Playwright MCP、
-OpenCode Browse、Paseo）的用法见 `SKILL.md`。
+安装后即可被 Codex、Claude Code、OpenCode、Cursor 等读取 `SKILL.md` 的 Agent 发现。
 
 ## 目录
 
 ```text
-├── SKILL.md                 技能定义（供 Agent 加载）
-├── reference/
-│   └── troubleshooting.md   排障手册：iframe、SPA、沙箱、表格
+├── skills/web-reader/          ← 技能本体（安装的就是这个目录）
+│   ├── SKILL.md                Agent 指令：怎么调、返回什么、怎么排障
+│   ├── scripts/web-reader.js   生成物：注入页面的单文件脚本
+│   └── reference/              排障手册
 ├── src/
-│   └── extract.js           抽取核心（可读版本，生成 bundle 的源）
-├── scripts/
-│   ├── build.sh             把 vendor/ 与 src/ 拼成 bundle
-│   └── web-reader.js        生成物：可直接注入页面的单文件脚本
-└── vendor/                  内置的第三方库与许可证
+│   ├── core/                   抽取链路（预处理 → 规则 → 通用识别 → Markdown）
+│   ├── browser/entry.js        浏览器适配层
+│   └── node/adapter.js         Node 适配层（测试用）
+├── rules/sites.json            站点规则集（54 条，初始来自 Miniflux）
+├── test/                       离线 fixture 单测 + 实时抓取测试
+├── vendor/                     内置的第三方库与许可证
+├── scripts/                    构建、巡检、抓 fixture、抽取
+├── GLOSSARY.md                 术语表
+└── docs/adr/                   架构决策记录
 ```
 
-`scripts/web-reader.js` 是生成物，**不要直接改**。改 `src/extract.js` 后执行：
+`skills/web-reader/scripts/web-reader.js` 是生成物，**不要直接改**。
+改 `src/` 之后执行：
 
 ```bash
 ./scripts/build.sh
 ```
 
-## 效果
+## 开发
 
-以 Rust 官方博客的发布公告为例，抽出 5844 字符正文、8840 字符 Markdown：
-
-````markdown
-The Rust team is happy to announce a new version of Rust, 1.81.0. ...
-
-If you have a previous version of Rust installed via `rustup`, you can get 1.81.0 with:
-
-```
-$ rustup update stable
+```bash
+npm install          # 仅测试需要（happy-dom）
+npm run build        # 生成注入脚本
+npm test             # 离线单测：fixture + 合成用例，无网络
+npm run test:live    # 实时抓取测试：串行、20s 超时、失败即失败
+npm run rules:check  # 规则巡检：逐站点输出 命中 / 回退 / 未命中
+npm run extract -- <file.html|url>   # 开发用抽取命令
 ```
 
-## What's in 1.81.0 stable
-````
+Node 只用于开发与测试；技能本身在浏览器里运行，不需要 Node。
+
+`rules:check` 对多数站点会报「抓取失败」：这些站点对普通 HTTP 客户端有反爬（403/405），
+只有真实浏览器能拿到页面——这也正是技能走浏览器路径的原因。巡检的价值在于**发现规则腐化**，
+而不是替代浏览器。
+
+## 站点规则
+
+规则在 `rules/sites.json`，字段与维护方式见 [`rules/NOTICE.md`](rules/NOTICE.md)。
+新增或修正一条规则后，跑 `npm run rules:check` 确认它命中。
 
 ## 许可证
 
-本仓库自有代码采用 MIT。内置第三方库保留各自许可证，见 [`vendor/README.md`](vendor/README.md)。
+本仓库自有代码采用 MIT。内置第三方库保留各自许可证，见 [`vendor/README.md`](vendor/README.md)
+与 [`rules/NOTICE.md`](rules/NOTICE.md)。

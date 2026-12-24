@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "domains": [
+        "arstechnica.com"
+      ],
+      "selector": "div.post-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "bbc.co.uk"
+      ],
+      "selector": "div.vxp-column--single, div.story-body__inner, ul.gallery-images__list",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "bleepingcomputer.com"
+      ],
+      "selector": ".articleBody",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "blog.cloudflare.com"
+      ],
+      "selector": "div.post-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "cbc.ca"
+      ],
+      "selector": ".story-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "darkreading.com"
+      ],
+      "selector": "div.ArticleBase-Body",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "developpez.com"
+      ],
+      "selector": "div[itemprop=articleBody]",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "dilbert.com"
+      ],
+      "selector": "span.comic-title-name, img.img-comic",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "explosm.net"
+      ],
+      "selector": "div#comic",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "financialsamurai.com"
+      ],
+      "selector": "article",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "francetvinfo.fr"
+      ],
+      "selector": ".text",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "github.com"
+      ],
+      "selector": "article.entry-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "heise.de"
+      ],
+      "selector": ".a-article-header__lead, header .article-image, .article-content > p, .article-content > .subheading",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "igen.fr"
+      ],
+      "selector": "section.corps",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "ikiwiki.iki.fi"
+      ],
+      "selector": ".page.group",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "ilpost.it"
+      ],
+      "selector": ".entry-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "ing.dk"
+      ],
+      "selector": "section.body",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "lapresse.ca"
+      ],
+      "selector": ".amorce, .entry",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "lemonde.fr"
+      ],
+      "selector": "article",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "lepoint.fr"
+      ],
+      "selector": ".art-text",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "lesjoiesducode.fr"
+      ],
+      "selector": ".blog-post-content img",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "lesnumeriques.com"
+      ],
+      "selector": ".text",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "linux.com"
+      ],
+      "selector": "div.content, div[property]",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "mac4ever.com"
+      ],
+      "selector": "div[itemprop=articleBody]",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "monwindows.com"
+      ],
+      "selector": ".blog-post-body",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "npr.org"
+      ],
+      "selector": "#storytext",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "oneindia.com"
+      ],
+      "selector": ".io-article-body",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "openingsource.org"
+      ],
+      "selector": "article.suxing-popup-gallery",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "opensource.com"
+      ],
+      "selector": "div[property]",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "osnews.com"
+      ],
+      "selector": "div.newscontent1",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "phoronix.com"
+      ],
+      "selector": "div.content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "pitchfork.com"
+      ],
+      "selector": "#main-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "pseudo-sciences.org"
+      ],
+      "selector": "#art_main",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "quantamagazine.org"
+      ],
+      "selector": ".outer--content, figure, script",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "raywenderlich.com"
+      ],
+      "selector": "article",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "royalroad.com"
+      ],
+      "selector": ".author-note-portlet,.chapter-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "slate.fr"
+      ],
+      "selector": ".field-items",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "smbc-comics.com"
+      ],
+      "selector": "div#cc-comicbody, div#aftercomic",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "steamcommunity.com"
+      ],
+      "selector": ".announcement_body",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "store.steampowered.com"
+      ],
+      "selector": ".EventDetailsBody",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "swordscomic.com"
+      ],
+      "selector": "img#comic-image, div#info-frame.tab-content-area",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "techcrunch.com"
+      ],
+      "selector": "div.entry-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "theoatmeal.com"
+      ],
+      "selector": "div#comic",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "theregister.com"
+      ],
+      "selector": "#top-col-story h2, #body",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "theverge.com"
+      ],
+      "selector": "h2.inline:nth-child(2),h2.duet--article--dangerously-set-cms-markup,figure.w-full,div.duet--article--article-body-component",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "turnoff.us"
+      ],
+      "selector": "article.post-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "universfreebox.com"
+      ],
+      "selector": "#corps_corps",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "version2.dk"
+      ],
+      "selector": "section.body",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "vnexpress.net"
+      ],
+      "selector": ".detail-new p.description, article.fck_detail",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "wdwnt.com"
+      ],
+      "selector": "div.entry-content",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "webtoons.com"
+      ],
+      "selector": ".viewer_img,p.author_text",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "wired.com"
+      ],
+      "selector": "main figure, article",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "zdnet.com"
+      ],
+      "selector": "div.storyBody",
+      "source": "miniflux"
+    },
+    {
+      "domains": [
+        "zeit.de"
+      ],
+      "selector": ".summary, .article-body",
+      "source": "miniflux"
+    }
+  ]
+}

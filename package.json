@@ -1,0 +1,18 @@
+{
+  "name": "web-reader-skill",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Firefox Reader Mode style article extraction skill for AI agents",
+  "license": "MIT",
+  "scripts": {
+    "build": "./scripts/build.sh",
+    "test": "node --test test/unit.test.mjs",
+    "test:live": "node --test test/live.test.mjs",
+    "rules:check": "node scripts/rules-check.mjs",
+    "extract": "node scripts/extract.mjs"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
+  }
+}
