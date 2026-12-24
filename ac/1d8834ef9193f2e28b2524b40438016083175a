@@ -1,0 +1,33 @@
+docs/rules-status.md
+  s_fa9c4a7beae730::t_f6e36acfda5671 3,5,9,16-20,24-44
+package.json
+  s_fa9c4a7beae730::t_1e8fb532e304b2 13-14
+rules/NOTICE.md
+  s_fa9c4a7beae730::t_eedd3db7afabac 43-55
+rules/sites.json
+  s_fa9c4a7beae730::t_8fa95fa9aa0a39 123-129,221-227,263-269,340-346,354-360,368-374
+scripts/learn-rule.mjs
+  s_fa9c4a7beae730::t_0b795b6e4a586e 1-191
+scripts/rules-check.mjs
+  s_fa9c4a7beae730::t_fa14a21eafabd1 142,153-158
+skills/web-reader/scripts/web-reader.js
+  s_fa9c4a7beae730::t_50bfb000777415 3850-3856,3948-3954,3990-3996,4067-4073,4081-4087,4095-4101,4513-4514,4519-4523,4525-4535
+test/unit.test.mjs
+  s_fa9c4a7beae730::t_717a922136a57a 83-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ac1d8834ef9193f2e28b2524b40438016083175a",
+  "prompts": {},
+  "sessions": {
+    "s_fa9c4a7beae730": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a292-0d91-7270-a19d-012a30a1a527",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
