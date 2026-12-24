@@ -1,0 +1,31 @@
+docs/rules-status.md
+  s_fa9c4a7beae730::t_3e88db6241250a 16-17,19,24-48,76-77
+rules/samples.json
+  s_fa9c4a7beae730::t_79dea2f320c429 15-26
+rules/sites.json
+  s_fa9c4a7beae730::t_5547bf5c599ce9 113-115,156-158,171-173,179-181,208-210,244-246,308-311,345-347,374-376,424-426
+scripts/inspect-dom.mjs
+  s_fa9c4a7beae730::t_98126e25363a4f 1-70
+scripts/learn-rule.mjs
+  s_fa9c4a7beae730::t_0b9dc7ad8664d6 15-16,22-27,131-193,195,233-236
+scripts/lib/selector.js
+  s_fa9c4a7beae730::t_0a1709bd2574e3 1-33
+skills/web-reader/scripts/web-reader.js
+  s_fa9c4a7beae730::t_c104c41b8cc3f4 3840-3842,3883-3885,3898-3900,3906-3908,3935-3937,3971-3973,4035-4038,4072-4074,4101-4103,4151-4153,4280-4285,4648,4653,4668
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8559b41bf8705d24b74002d39de306392401a293",
+  "prompts": {},
+  "sessions": {
+    "s_fa9c4a7beae730": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a292-0d91-7270-a19d-012a30a1a527",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
