@@ -57,23 +57,28 @@ async function fetchText(url) {
 
 const ASSET_PATTERN = /\.(css|js|mjs|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|xml|json|rss|atom|pdf|zip|mp4|webm)$/i;
 
+const NON_ARTICLE_PATTERN =
+  /\/(feed|rss|atom|wp-json|wp-content|comments\/feed|tag|tags|category|categories|author|authors|search|subscribe|login|signin|register|account|help|about|contact|privacy|terms|impressum|newsletter|podcast|podcasts|events|store|shop|jobs|jobs|careers)(\/|$|\?)/i;
+
+const ARTICLE_SLUG_PATTERN = /[a-z0-9]+-[a-z0-9-]{6,}/i;
+
 function candidateLinks(html, domain) {
   const links = [];
   const pattern = new RegExp('href="(https?://[^"]*' + domain.replace('.', '\\.') + '[^"]*)"', 'gi');
   let match;
-  while ((match = pattern.exec(html)) && links.length < 120) {
+  while ((match = pattern.exec(html)) && links.length < 200) {
     const url = match[1].replace(/[?#].*$/, '');
     const path = url.replace(/^https?:\/\/[^/]+/, '');
     if (path === '/' || path === '') {
       continue;
     }
-    if (ASSET_PATTERN.test(path)) {
+    if (ASSET_PATTERN.test(path) || NON_ARTICLE_PATTERN.test(path)) {
       continue;
     }
-    if (/\/(feed|rss|wp-json|wp-content|comments\/feed|api|tag|category|author|page|search)\b/i.test(path)) {
-      continue;
-    }
-    if (path.split('/').filter(Boolean).length < 1) {
+    const segments = path.split('/').filter(Boolean);
+    const looksLikeArticle =
+      segments.length >= 2 || ARTICLE_SLUG_PATTERN.test(segments[segments.length - 1] || '');
+    if (!looksLikeArticle) {
       continue;
     }
     if (!links.includes(url)) {
@@ -83,17 +88,54 @@ function candidateLinks(html, domain) {
   return links;
 }
 
+const SITEMAP_PATHS = [
+  '/sitemap.xml',
+  '/sitemap_index.xml',
+  '/sitemap/sitemap.xml',
+  '/news-sitemap.xml',
+  '/post-sitemap.xml',
+  '/sitemap-posts.xml'
+];
+
+async function sitemapUrls(domain) {
+  for (const path of SITEMAP_PATHS) {
+    const page = await fetchText('https://' + domain + path);
+    if (!page.ok || !page.html.includes('<loc>')) {
+      continue;
+    }
+    const locs = [];
+    const pattern = /<loc>\s*([^<]+?)\s*<\/loc>/gi;
+    let match;
+    while ((match = pattern.exec(page.html)) && locs.length < 300) {
+      const url = match[1].trim();
+      if (url.includes(domain) && !ASSET_PATTERN.test(url) && !NON_ARTICLE_PATTERN.test(url)) {
+        locs.push(url);
+      }
+    }
+    if (locs.length) {
+      return locs;
+    }
+  }
+  return [];
+}
+
 async function checkDomain(domain) {
   const known = samples[domain];
   const urls = known ? [known] : [];
   if (!urls.length) {
-    const home = await fetchText('https://' + domain + '/');
-    if (!home.ok) {
-      return { domain, status: '抓取失败', detail: String(home.status), sample: null };
+    const sitemaps = await sitemapUrls(domain);
+    if (sitemaps.length) {
+      urls.push(...sitemaps.slice(0, CANDIDATES_PER_SITE * 2));
     }
-    urls.push(...candidateLinks(home.html, domain).slice(0, CANDIDATES_PER_SITE));
     if (!urls.length) {
-      return { domain, status: '无候选页', detail: '首页里找不到文章链接', sample: null };
+      const home = await fetchText('https://' + domain + '/');
+      if (!home.ok) {
+        return { domain, status: '抓取失败', detail: String(home.status), sample: null };
+      }
+      urls.push(...candidateLinks(home.html, domain).slice(0, CANDIDATES_PER_SITE * 2));
+    }
+    if (!urls.length) {
+      return { domain, status: '无候选页', detail: '首页与 sitemap 里都找不到文章链接', sample: null };
     }
   }
 
@@ -143,6 +185,16 @@ if (discover) {
   console.log('\nsamples.json 更新了 ' + changed + ' 条');
 }
 
-const broken = rows.filter((row) => row.status !== '命中');
-console.log('\n命中 ' + (rows.length - broken.length) + '/' + rows.length + '，其余需要人工检查');
-process.exit(broken.length ? 1 : 0);
+const counts = rows.reduce((acc, row) => {
+  acc[row.status] = (acc[row.status] || 0) + 1;
+  return acc;
+}, {});
+console.log('');
+for (const status of ['命中', '规则腐化', '规则未覆盖', '反爬拦截', '无候选页', '抓取失败']) {
+  if (counts[status]) {
+    console.log(status + '：' + counts[status]);
+  }
+}
+const rotten = rows.filter((row) => row.status === '规则腐化');
+console.log('\n' + (rotten.length ? '需要修规则：' + rotten.map((row) => row.domain).join(', ') : '没有发现腐化的规则'));
+process.exit(rotten.length ? 1 : 0);

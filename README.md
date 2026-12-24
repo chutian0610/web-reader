@@ -79,6 +79,10 @@ Node 只用于开发与测试；技能本身在浏览器里运行，不需要 No
 规则在 `rules/sites.json`，字段与维护方式见 [`rules/NOTICE.md`](rules/NOTICE.md)。
 新增或修正一条规则后，跑 `npm run rules:check` 确认它命中。
 
+最近一次全量巡检结果见 [`docs/rules-status.md`](docs/rules-status.md)：
+54 个域名里 6 个命中、13 条规则已腐化、22 个站点反爬拦截。
+采样页记录在 `rules/samples.json`。
+
 ## 许可证
 
 本仓库自有代码采用 MIT。内置第三方库保留各自许可证，见 [`vendor/README.md`](vendor/README.md)
