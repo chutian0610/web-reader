@@ -1,0 +1,47 @@
+LICENSE
+  s_d8603977195adc::t_aae7bd4f8318a7 1-21
+SKILL.md
+  s_d8603977195adc::t_72abb6b064a395 1-91
+reference/troubleshooting.md
+  s_d8603977195adc::t_b3f345c0ccae38 1-38
+scripts/build.sh
+  s_fa9c4a7beae730::t_9f8fb266efb9be 1-32
+scripts/web-reader.js
+  s_fa9c4a7beae730::t_10d58d5cca190a 1-4230
+vendor/LICENSE.mozilla-readability.md
+  s_fa9c4a7beae730::t_1c8b66646a684d 1-13
+vendor/LICENSE.turndown.md
+  s_fa9c4a7beae730::t_e0fa685bf020b1 1-21
+vendor/README.md
+  s_d8603977195adc::t_053ce52b0a2cce 1-19
+vendor/Readability-readerable.js
+  s_fa9c4a7beae730::t_329069b2c4096e 1-122
+vendor/Readability.js
+  s_fa9c4a7beae730::t_841083182d167b 1-2786
+vendor/turndown.js
+  s_fa9c4a7beae730::t_aac426e63bb044 1-803
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "26f3bf09bf76eea745f1892a6da370a007ea1f39",
+  "prompts": {},
+  "sessions": {
+    "s_d8603977195adc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a605-fbdb-7ec3-9f2c-95613564adf3",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    },
+    "s_fa9c4a7beae730": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a292-0d91-7270-a19d-012a30a1a527",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
