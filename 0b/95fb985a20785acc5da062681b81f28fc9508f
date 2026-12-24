@@ -1,0 +1,27 @@
+docs/rules-status.md
+  s_fa9c4a7beae730::t_87d5e7e9e9db53 3,5,10,17,19-20,25-44,72-74,87-88
+rules/samples.json
+  s_fa9c4a7beae730::t_598f621457f879 26-28
+rules/sites.json
+  s_fa9c4a7beae730::t_658d8ffb7f4553 39-47,126-134
+scripts/rules-check.mjs
+  s_fa9c4a7beae730::t_e2eed6f069c772 13,154,157-161,204
+skills/web-reader/scripts/web-reader.js
+  s_fa9c4a7beae730::t_011589dd3b5c26 3766-3774,3853-3861
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0b95fb985a20785acc5da062681b81f28fc9508f",
+  "prompts": {},
+  "sessions": {
+    "s_fa9c4a7beae730": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a292-0d91-7270-a19d-012a30a1a527",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
