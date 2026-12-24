@@ -70,11 +70,29 @@ export function stripNoise(doc, extraSelectors) {
     }
   }
 
+  const totalText = (doc.body ? doc.body.textContent || '' : '').trim().length;
+
   for (const candidate of doc.querySelectorAll('[class], [id]')) {
     if (!candidate.parentNode) {
       continue;
     }
+    // Never remove the document shell: some sites put their noise words on
+    // <body> itself, and removing it wipes the whole page.
+    if (['BODY', 'HTML', 'HEAD'].includes(candidate.tagName)) {
+      continue;
+    }
     const marker = (candidate.className && String(candidate.className)) + ' ' + (candidate.id || '');
+    // Generated ids (item-6b2553b48d7f8262bb18f13d) carry no meaning and
+    // would match noise words by accident.
+    const id = candidate.id || '';
+    if (id && /[0-9a-f]{10,}/i.test(id)) {
+      continue;
+    }
+    // A large block is content, not noise, even if its class name looks dirty.
+    const candidateText = (candidate.textContent || '').trim().length;
+    if (totalText && candidateText > totalText * 0.15) {
+      continue;
+    }
     if (marker && NOISE_CLASS_PATTERN.test(marker)) {
       candidate.parentNode.removeChild(candidate);
     }

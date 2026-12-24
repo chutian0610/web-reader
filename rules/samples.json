@@ -4,5 +4,13 @@
   "swordscomic.com": "https://swordscomic.com/comic/",
   "techcrunch.com": "https://techcrunch.com/events/techcrunch-disrupt/",
   "vnexpress.net": "https://vnexpress.net/dua-gap-ten-lua-lam-nen-ky-tich-cua-spacex-5159513.html",
-  "blog.cloudflare.com": "https://blog.cloudflare.com/enabling-google-analytics-on-wordpress-blog"
+  "blog.cloudflare.com": "https://blog.cloudflare.com/enabling-google-analytics-on-wordpress-blog",
+  "jack-vanlightly.com": "https://jack-vanlightly.com/blog/2026/12/18/what-i-found-running-specular-on-apache-kafka-consumer-groups",
+  "pdiffley.dev": "https://pdiffley.dev/blog/rust_tokio_vs_std_mutex",
+  "renatogolia.com": "https://renatogolia.com/2026/12/24/how-i-let-my-agents-execute-a-project-designed-for-my-team",
+  "this-week-in-rust.org": "https://this-week-in-rust.org/blog/2026/12/23/this-week-in-rust-683",
+  "unit42.paloaltonetworks.com": "https://unit42.paloaltonetworks.com/2026-insights-wrapped/",
+  "vectorware.com": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust",
+  "github.com": "https://github.com/erfanzar/inferrex",
+  "www.infoworld.com": "https://www.infoworld.com/article/4262904/the-changing-face-of-cloud-lock-in.html"
 }

@@ -139,7 +139,7 @@ async function checkDomain(domain) {
     }
   }
 
-  let best = { status: '未命中', detail: '', sample: urls[0] };
+  let best = { status: '规则未覆盖', detail: '', sample: urls[0] };
   for (const url of urls) {
     const page = await fetchText(url);
     if (!page.ok) {
@@ -150,7 +150,12 @@ async function checkDomain(domain) {
     if (result.mode === 'selector') {
       return { domain, status: '命中', detail: result.textLength + ' 字符', sample: url };
     }
-    best = { domain, status: '未命中', detail: result.mode + ' / ' + result.textLength + ' 字符', sample: url };
+    best = {
+      domain,
+      status: result.mode === 'fallback' ? '规则腐化' : '规则未覆盖',
+      detail: result.mode + ' / ' + result.textLength + ' 字符',
+      sample: url
+    };
   }
   return best;
 }

@@ -80,6 +80,18 @@ test('relative links become absolute', () => {
   assert.match(result.markdown, /https:\/\/example\.com\/next/);
 });
 
+test('noise stripping never removes the document shell', () => {
+  const html =
+    '<html><body class="transparent-header enable-nav-button ad">\n' +
+    '<article><p>' + 'body text that must survive noise stripping. '.repeat(20) + '</p></article>' +
+    '<div class="advert"><p>buy things</p></div>' +
+    '</body></html>';
+  const result = extractHtml(html, { url: 'https://example.com/post' });
+  assert.ok(result.textLength > 200, 'the article body must survive');
+  assert.ok(result.markdown.includes('body text that must survive'));
+  assert.ok(!result.markdown.includes('buy things'), 'the advert block must be gone');
+});
+
 for (const domain of fixtureDirs()) {
   test('fixture ' + domain + ' extracts through its site rule', () => {
     const directory = path.join(fixturesDir, domain);

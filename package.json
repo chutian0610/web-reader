@@ -10,7 +10,8 @@
     "test": "node --test test/unit.test.mjs",
     "test:live": "node --test test/live.test.mjs",
     "rules:check": "node scripts/rules-check.mjs",
-    "extract": "node scripts/extract.mjs"
+    "extract": "node scripts/extract.mjs",
+    "learn-rule": "node scripts/learn-rule.mjs"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4"

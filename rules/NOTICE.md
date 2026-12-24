@@ -40,3 +40,16 @@
 - `exclude`：从正文容器内部剔除的子树（评论区、推荐位）。
 - `strip`：在抽取前从整页剔除的节点（导航、侧栏）。
 - `titleSelector`：标题来源；缺省用页面 `<title>`。
+
+## 自有规则（source: "local"）
+
+`source` 字段区分来源：`miniflux` 是上面那份 vendored 清单，`local` 是我们自己加的——
+从实际阅读列表（`~/Temp/daily-reads/`）里的文章页推导出来的，涵盖 Rust 博客、
+InfoWorld 之外的独立博客、Unit 42、Palo Alto Networks 等。
+
+推导脚本：`npm run learn-rule -- <url>`。它按文本密度与链接密度找正文容器，
+再把语义 class/id 变成 CSS 选择器；位置型与工具类选择器会被标记为脆弱，
+应该改用 `article`、`.entry-content` 这类语义锚点。
+
+**不写规则的情况**：页面是客户端渲染（静态 HTML 里没有正文）、SPA 只能靠位置选择器、
+站点没有语义容器——这些宁可交给通用识别，也不写一条随时会腐化的规则。

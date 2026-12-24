@@ -121,6 +121,13 @@
       "source": "miniflux"
     },
     {
+      "source": "local",
+      "domains": [
+        "jack-vanlightly.com"
+      ],
+      "selector": "article.entry.h-entry"
+    },
+    {
       "domains": [
         "lapresse.ca"
       ],
@@ -212,6 +219,13 @@
       "source": "miniflux"
     },
     {
+      "source": "local",
+      "domains": [
+        "pdiffley.dev"
+      ],
+      "selector": "article"
+    },
+    {
       "domains": [
         "phoronix.com"
       ],
@@ -245,6 +259,13 @@
       ],
       "selector": "article",
       "source": "miniflux"
+    },
+    {
+      "source": "local",
+      "domains": [
+        "renatogolia.com"
+      ],
+      "selector": "article.h-entry"
     },
     {
       "domains": [
@@ -317,6 +338,13 @@
       "source": "miniflux"
     },
     {
+      "source": "local",
+      "domains": [
+        "this-week-in-rust.org"
+      ],
+      "selector": "div.page-content"
+    },
+    {
       "domains": [
         "turnoff.us"
       ],
@@ -324,11 +352,25 @@
       "source": "miniflux"
     },
     {
+      "source": "local",
+      "domains": [
+        "unit42.paloaltonetworks.com"
+      ],
+      "selector": "main.main"
+    },
+    {
       "domains": [
         "universfreebox.com"
       ],
       "selector": "#corps_corps",
       "source": "miniflux"
+    },
+    {
+      "source": "local",
+      "domains": [
+        "vectorware.com"
+      ],
+      "selector": "article"
     },
     {
       "domains": [
