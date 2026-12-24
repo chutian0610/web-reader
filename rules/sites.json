@@ -110,8 +110,9 @@
       "domains": [
         "ilpost.it"
       ],
-      "selector": ".entry-content",
-      "source": "miniflux"
+      "selector": "article",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -152,8 +153,9 @@
       "domains": [
         "lesjoiesducode.fr"
       ],
-      "selector": ".blog-post-content img",
-      "source": "miniflux"
+      "selector": "article.lg\\:col-span-2",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -166,15 +168,17 @@
       "domains": [
         "linux.com"
       ],
-      "selector": "div.content, div[property]",
-      "source": "miniflux"
+      "selector": "div.article-content",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
         "mac4ever.com"
       ],
-      "selector": "div[itemprop=articleBody]",
-      "source": "miniflux"
+      "selector": "article.article",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -201,8 +205,9 @@
       "domains": [
         "openingsource.org"
       ],
-      "selector": "article.suxing-popup-gallery",
-      "source": "miniflux"
+      "selector": "div.post-content",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -236,8 +241,9 @@
       "domains": [
         "pitchfork.com"
       ],
-      "selector": "#main-content",
-      "source": "miniflux"
+      "selector": "article.story",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -299,8 +305,10 @@
       "domains": [
         "store.steampowered.com"
       ],
-      "selector": ".EventDetailsBody",
-      "source": "miniflux"
+      "selector": "div.game_area_description",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24",
+      "verifiedBy": "browser"
     },
     {
       "domains": [
@@ -334,8 +342,9 @@
       "domains": [
         "theverge.com"
       ],
-      "selector": "h2.inline:nth-child(2),h2.duet--article--dangerously-set-cms-markup,figure.w-full,div.duet--article--article-body-component",
-      "source": "miniflux"
+      "selector": "div.duet--layout--entry-body-container",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "source": "local",
@@ -362,8 +371,9 @@
       "domains": [
         "universfreebox.com"
       ],
-      "selector": "#corps_corps",
-      "source": "miniflux"
+      "selector": "article",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "source": "local",
@@ -411,8 +421,9 @@
       "domains": [
         "zdnet.com"
       ],
-      "selector": "div.storyBody",
-      "source": "miniflux"
+      "selector": "article.single-page__content",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [

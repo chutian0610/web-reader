@@ -12,14 +12,19 @@ import path from 'node:path';
 import { Window } from 'happy-dom';
 import { repoRoot } from '../src/node/vendor.js';
 
+const samplesFile = path.join(repoRoot, 'rules', 'samples.json');
+
 const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const args = process.argv.slice(2);
 const apply = args.includes('--apply');
-const urls = args.filter((arg) => !arg.startsWith('--'));
-if (!urls.length) {
-  console.error('usage: node scripts/learn-rule.mjs <url> [...] [--apply]');
+const domainMode = args.includes('--domain');
+const domainArg = args.indexOf('--domain');
+const domains = domainArg >= 0 ? [args[domainArg + 1]] : [];
+const urls = args.filter((arg, index) => !arg.startsWith('--') && !(index > 0 && args[index - 1] === '--domain'));
+if (!urls.length && !domainMode) {
+  console.error('usage: node scripts/learn-rule.mjs <url> [...] [--apply] | --domain <domain>');
   process.exit(1);
 }
 
@@ -123,8 +128,71 @@ async function fetchHtml(url) {
   }
 }
 
+async function feedCandidates(domain) {
+  const paths = ['/feed', '/feed/', '/rss', '/rss.xml', '/feed.xml', '/atom.xml', '/index.xml', '/index.xml/feed'];
+  for (const path of paths) {
+    const page = await fetchHtml('https://' + domain + path);
+    if (!page.ok || !/<(item|entry)/i.test(page.html)) {
+      continue;
+    }
+    const links = [];
+    const pattern = /<(?:link|guid)[^>]*>(?:<!\[CDATA\[)?(https?:\/\/[^<\]\s]+)/gi;
+    let match;
+    while ((match = pattern.exec(page.html)) && links.length < 40) {
+      const url = match[1].trim();
+      if (url.includes(domain) && !/\.(css|js|png|jpe?g|xml|json|rss)$/i.test(url) && !links.includes(url)) {
+        links.push(url);
+      }
+    }
+    if (links.length) {
+      return links;
+    }
+  }
+  return [];
+}
+
+async function sitemapCandidates(domain) {
+  for (const path of ['/sitemap.xml', '/sitemap_index.xml', '/news-sitemap.xml', '/post-sitemap.xml']) {
+    const page = await fetchHtml('https://' + domain + path);
+    if (!page.ok || !page.html.includes('<loc>')) {
+      continue;
+    }
+    const locs = [];
+    const pattern = /<loc>\s*([^<]+?)\s*<\/loc>/gi;
+    let match;
+    while ((match = pattern.exec(page.html)) && locs.length < 60) {
+      const url = match[1].trim();
+      if (url.includes(domain) && !/\.(css|js|png|jpe?g|xml|json|rss)$/i.test(url)) {
+        locs.push(url);
+      }
+    }
+    if (locs.length) {
+      return locs;
+    }
+  }
+  return [];
+}
+
+const targetUrls = [];
+if (domainMode) {
+  for (const domain of domains) {
+    const samples = fs.existsSync(samplesFile) ? JSON.parse(fs.readFileSync(samplesFile, 'utf8')) : {};
+    const candidates = [];
+    if (samples[domain]) {
+      candidates.push(samples[domain]);
+    }
+    candidates.push(...(await sitemapCandidates(domain)));
+    if (candidates.length < 3) {
+      candidates.push(...(await feedCandidates(domain)));
+    }
+    targetUrls.push(...candidates.slice(0, 4));
+  }
+} else {
+  targetUrls.push(...urls);
+}
+
 const proposals = [];
-for (const url of urls) {
+for (const url of targetUrls) {
   const page = await fetchHtml(url);
   if (!page.ok) {
     console.error('抓取失败 ' + url + ' —— ' + page.reason);
@@ -162,7 +230,10 @@ for (const url of urls) {
     titleSelector: heading ? 'h1' : undefined,
     source: 'local'
   };
-  proposals.push({ url, proposal, chars: text.length, heading: heading ? heading.textContent.trim() : null });
+  const previous = proposals.find((item) => item.proposal.domains[0] === hostname);
+  if (!previous || text.length > previous.chars) {
+    proposals.push({ url, proposal, chars: text.length, heading: heading ? heading.textContent.trim() : null });
+  }
   const fragile = isFragile(proposal.selector) || loose;
   console.log(
     hostname.padEnd(28) +

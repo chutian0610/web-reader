@@ -115,7 +115,12 @@ export function extractDocument(doc, options) {
 
   if (!article && rule) {
     const picked = ruleContent(doc, rule);
-    if (picked && (picked.textContent || '').trim().length >= opts.minChars) {
+    const pickedText = picked ? (picked.textContent || '').trim().length : 0;
+    // Comics and galleries have a legitimate article body that is mostly
+    // images: a rule that finds images is a hit even with no text at all.
+    const ruleHit =
+      picked && (pickedText >= opts.minChars || (picked.images > 0 && (picked.content || '').length > 0));
+    if (ruleHit) {
       article = picked;
       mode = 'selector';
     } else {

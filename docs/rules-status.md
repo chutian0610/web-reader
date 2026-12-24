@@ -13,13 +13,38 @@
 
 | 状态 | 数量 | 域名 |
 | --- | --- | --- |
-| 命中 | 12 | blog.cloudflare.com、financialsamurai.com、jack-vanlightly.com、pdiffley.dev、quantamagazine.org、renatogolia.com、swordscomic.com、techcrunch.com、this-week-in-rust.org、unit42.paloaltonetworks.com、vectorware.com、vnexpress.net |
-| 规则腐化 | 12 | ilpost.it、lesjoiesducode.fr、linux.com、mac4ever.com、npr.org、openingsource.org、pitchfork.com、smbc-comics.com、store.steampowered.com、theverge.com、universfreebox.com、zdnet.com |
+| 命中 | 23 | blog.cloudflare.com、financialsamurai.com、ilpost.it、jack-vanlightly.com、lesjoiesducode.fr、linux.com、mac4ever.com、npr.org、openingsource.org、pdiffley.dev、pitchfork.com、quantamagazine.org、renatogolia.com、smbc-comics.com、swordscomic.com、techcrunch.com、theverge.com、this-week-in-rust.org、unit42.paloaltonetworks.com、universfreebox.com、vectorware.com、vnexpress.net、zdnet.com |
+| 规则腐化 | 0 | — |
 | 规则未覆盖 | 1 | developpez.com（文章在子域 intelligence-artificielle.developpez.com，加 `*.developpez.com` 即可） |
-| 反爬拦截 | 26 | arstechnica.com、bbc.co.uk、bleepingcomputer.com、cbc.ca、darkreading.com、explosm.net、heise.de、igen.fr、ing.dk、lapresse.ca、lemonde.fr、lepoint.fr、monwindows.com、oneindia.com、osnews.com、phoronix.com、raywenderlich.com、royalroad.com、slate.fr、steamcommunity.com、version2.dk、wdwnt.com、webtoons.com、wired.com、zeit.de、github.com（限流） |
+| 反爬拦截 | 26 | arstechnica.com、bbc.co.uk、bleepingcomputer.com、cbc.ca、darkreading.com、explosm.net、github.com（限流）、heise.de、igen.fr、ing.dk、lapresse.ca、lemonde.fr、lepoint.fr、monwindows.com、oneindia.com、osnews.com、phoronix.com、raywenderlich.com、royalroad.com、slate.fr、steamcommunity.com、store.steampowered.com、version2.dk、wdwnt.com、webtoons.com、wired.com、zeit.de |
 | 无候选页 | 9 | dilbert.com、francetvinfo.fr、ikiwiki.iki.fi、lesnumeriques.com、opensource.com、pseudo-sciences.org、theoatmeal.com、theregister.com、turnoff.us |
 
 采样页记录在 `rules/samples.json`，`npm run rules:check -- --discover` 会自动刷新。
+
+## 这一轮修了什么
+
+12 条「腐化」规则里，**只有一半是真腐化**——另一半是采样页选错了（栏目页、商品页、
+节目页被当成了文章页），规则本身没坏。逐条核对后的修改：
+
+| 域名 | 原选择器 | 新选择器 |
+| --- | --- | --- |
+| ilpost.it | `div.entry-content` | `article` |
+| lesjoiesducode.fr | `.blog-post-content img` | `article.lg\:col-span-2` |
+| linux.com | `div.content, div[property]` | `div.article-content` |
+| mac4ever.com | `div[itemprop=articleBody]` | `article.article` |
+| openingsource.org | `article.suxing-popup-gallery` | `div.post-content` |
+| pitchfork.com | `#main-content` | `article.story` |
+| theverge.com | `h2.inline:nth-child(2), …` | `div.duet--layout--entry-body-container` |
+| universfreebox.com | `#corps_corps` | `article` |
+| zdnet.com | `div.storyBody` | `article.single-page__content` |
+| store.steampowered.com | `.EventDetailsBody` | `div.game_area_description`（浏览器里验证，Node 够不着） |
+
+**规则没改、只换了采样页**的：npr.org（`#storytext` 仍然有效，原采样是节目页）、
+smbc-comics.com（漫画页）。
+
+**顺带改了判定逻辑**：漫画站、图集站的正文本来就是一张图，文本量接近零。
+现在规则命中判定把**图片算进去**——选器命中且里面有图，就算命中。
+smbc-comics.com 因此从「腐化」变成正确返回那两张漫画图。
 
 ## 自有规则
 
@@ -48,6 +73,5 @@
 这也正是技能走浏览器路径的原因——技能在用户的浏览器里跑，用的是登录态与真实指纹，
 这些站点对它是透明的。Node 侧巡检只能覆盖剩下的一半。
 
-**「规则腐化」是真正要修的**：这些站点改了版式，原来的选择器取不到正文了。
-修法是打开站点文章页，找到新的正文容器，把 `rules/sites.json` 里对应条目的 `selector` 换掉，
-再跑一次巡检确认变「命中」。
+**「无候选页」多半不是问题**：漫画站、单页站、首页即内容站的首页里本来就没有文章链接，
+它们的规则只在具体页面类型上生效（如 smbc-comics.com 的漫画页）。

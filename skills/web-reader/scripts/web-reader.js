@@ -3837,8 +3837,9 @@ var WEB_READER_RULES = {
       "domains": [
         "ilpost.it"
       ],
-      "selector": ".entry-content",
-      "source": "miniflux"
+      "selector": "article",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -3879,8 +3880,9 @@ var WEB_READER_RULES = {
       "domains": [
         "lesjoiesducode.fr"
       ],
-      "selector": ".blog-post-content img",
-      "source": "miniflux"
+      "selector": "article.lg\\:col-span-2",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -3893,15 +3895,17 @@ var WEB_READER_RULES = {
       "domains": [
         "linux.com"
       ],
-      "selector": "div.content, div[property]",
-      "source": "miniflux"
+      "selector": "div.article-content",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
         "mac4ever.com"
       ],
-      "selector": "div[itemprop=articleBody]",
-      "source": "miniflux"
+      "selector": "article.article",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -3928,8 +3932,9 @@ var WEB_READER_RULES = {
       "domains": [
         "openingsource.org"
       ],
-      "selector": "article.suxing-popup-gallery",
-      "source": "miniflux"
+      "selector": "div.post-content",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -3963,8 +3968,9 @@ var WEB_READER_RULES = {
       "domains": [
         "pitchfork.com"
       ],
-      "selector": "#main-content",
-      "source": "miniflux"
+      "selector": "article.story",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -4026,8 +4032,10 @@ var WEB_READER_RULES = {
       "domains": [
         "store.steampowered.com"
       ],
-      "selector": ".EventDetailsBody",
-      "source": "miniflux"
+      "selector": "div.game_area_description",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24",
+      "verifiedBy": "browser"
     },
     {
       "domains": [
@@ -4061,8 +4069,9 @@ var WEB_READER_RULES = {
       "domains": [
         "theverge.com"
       ],
-      "selector": "h2.inline:nth-child(2),h2.duet--article--dangerously-set-cms-markup,figure.w-full,div.duet--article--article-body-component",
-      "source": "miniflux"
+      "selector": "div.duet--layout--entry-body-container",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "source": "local",
@@ -4089,8 +4098,9 @@ var WEB_READER_RULES = {
       "domains": [
         "universfreebox.com"
       ],
-      "selector": "#corps_corps",
-      "source": "miniflux"
+      "selector": "article",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "source": "local",
@@ -4138,8 +4148,9 @@ var WEB_READER_RULES = {
       "domains": [
         "zdnet.com"
       ],
-      "selector": "div.storyBody",
-      "source": "miniflux"
+      "selector": "article.single-page__content",
+      "source": "miniflux",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -4266,7 +4277,12 @@ function extractDocument(doc, options) {
 
   if (!article && rule) {
     const picked = ruleContent(doc, rule);
-    if (picked && (picked.textContent || '').trim().length >= opts.minChars) {
+    const pickedText = picked ? (picked.textContent || '').trim().length : 0;
+    // Comics and galleries have a legitimate article body that is mostly
+    // images: a rule that finds images is a hit even with no text at all.
+    const ruleHit =
+      picked && (pickedText >= opts.minChars || (picked.images > 0 && (picked.content || '').length > 0));
+    if (ruleHit) {
       article = picked;
       mode = 'selector';
     } else {
@@ -4629,10 +4645,12 @@ function ruleContent(doc, rule) {
 
   const parts = [];
   const textParts = [];
+  let images = 0;
   for (const node of nodes) {
     removeSubtrees(node, rule.exclude);
     parts.push(node.innerHTML);
     textParts.push(node.textContent || '');
+    images += node.querySelectorAll('img').length;
   }
 
   let title = doc.title || '';
@@ -4647,6 +4665,7 @@ function ruleContent(doc, rule) {
     title,
     content: parts.join('\n'),
     textContent: textParts.join('\n'),
+    images,
     byline: '',
     excerpt: '',
     publishedTime: ''

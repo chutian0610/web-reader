@@ -62,10 +62,12 @@ export function ruleContent(doc, rule) {
 
   const parts = [];
   const textParts = [];
+  let images = 0;
   for (const node of nodes) {
     removeSubtrees(node, rule.exclude);
     parts.push(node.innerHTML);
     textParts.push(node.textContent || '');
+    images += node.querySelectorAll('img').length;
   }
 
   let title = doc.title || '';
@@ -80,6 +82,7 @@ export function ruleContent(doc, rule) {
     title,
     content: parts.join('\n'),
     textContent: textParts.join('\n'),
+    images,
     byline: '',
     excerpt: '',
     publishedTime: ''
