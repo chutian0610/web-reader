@@ -1,0 +1,24 @@
+docs/adr/0007-browser-integration-tests-use-cdp.md
+  h_205d64aac01f81 1-17
+package.json
+  h_205d64aac01f81 12
+scripts/lib/cdp.js
+  h_205d64aac01f81 1-419
+scripts/test-browser.mjs
+  h_205d64aac01f81 1-171
+test/live.test.mjs
+  h_205d64aac01f81 2-4,9-10,12-15,17,19-21,23-25,27-30,32-37
+test/unit.test.mjs
+  h_205d64aac01f81 4-6,10,12-21,30,38-44,46-50,55,61,68,77,85,88,92,98,104-107,111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f20d683bdcf8fdd37ad223dee5b80f2dbaa8c0d",
+  "prompts": {},
+  "humans": {
+    "h_205d64aac01f81": {
+      "author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
