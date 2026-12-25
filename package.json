@@ -12,7 +12,8 @@
     "test:browser": "node scripts/test-browser.mjs",
     "rules:check": "node scripts/rules-check.mjs",
     "extract": "node scripts/extract.mjs",
-    "learn-rule": "node scripts/learn-rule.mjs"
+    "learn-rule": "node scripts/learn-rule.mjs",
+    "inspect-dom": "node scripts/inspect-dom.mjs"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4"

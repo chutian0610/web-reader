@@ -3730,6 +3730,14 @@ var WEB_READER_RULES = {
   "rules": [
     {
       "domains": [
+        "allthingsopen.org"
+      ],
+      "selector": "main",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
         "arstechnica.com"
       ],
       "selector": "div.post-content",
@@ -3758,10 +3766,42 @@ var WEB_READER_RULES = {
     },
     {
       "domains": [
+        "blog.dailydoseofds.com"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
+        "blog.vaadin.com"
+      ],
+      "selector": "main",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
+        "blogs.oracle.com"
+      ],
+      "selector": "main",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
         "cbc.ca"
       ],
       "selector": ".story-content",
       "source": "miniflux"
+    },
+    {
+      "domains": [
+        "collabora.com"
+      ],
+      "selector": "div.newsroom2019PostBodyWrapper",
+      "source": "local",
+      "fixedAt": "2026-12-25"
     },
     {
       "source": "local-rendered",
@@ -3809,6 +3849,14 @@ var WEB_READER_RULES = {
     },
     {
       "domains": [
+        "foojay.io"
+      ],
+      "selector": "article.post-single",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
         "francetvinfo.fr"
       ],
       "selector": ".text",
@@ -3820,6 +3868,14 @@ var WEB_READER_RULES = {
       ],
       "selector": "article.entry-content",
       "source": "miniflux"
+    },
+    {
+      "domains": [
+        "hackaday.com"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -3867,6 +3923,14 @@ var WEB_READER_RULES = {
       "source": "miniflux"
     },
     {
+      "domains": [
+        "inside.java"
+      ],
+      "selector": "div[class*=\"Layout-\"][class*=\"-content\"]",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
       "source": "local",
       "domains": [
         "jack-vanlightly.com"
@@ -3879,6 +3943,22 @@ var WEB_READER_RULES = {
       ],
       "selector": ".amorce, .entry",
       "source": "miniflux"
+    },
+    {
+      "domains": [
+        "latent.space"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
+        "laurentrdc.xyz"
+      ],
+      "selector": "div.section",
+      "source": "local",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -3911,6 +3991,14 @@ var WEB_READER_RULES = {
     },
     {
       "domains": [
+        "linebender.org"
+      ],
+      "selector": "main",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
         "linux.com"
       ],
       "selector": "div.article-content",
@@ -3927,10 +4015,34 @@ var WEB_READER_RULES = {
     },
     {
       "domains": [
+        "metalbear.com"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
         "monwindows.com"
       ],
       "selector": ".blog-post-body",
       "source": "miniflux"
+    },
+    {
+      "domains": [
+        "morling.dev"
+      ],
+      "selector": "div.post",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
+        "newsletter.kentbeck.com"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -3977,10 +4089,26 @@ var WEB_READER_RULES = {
     },
     {
       "domains": [
+        "phoenixdata.ai"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
         "phoronix.com"
       ],
       "selector": "div.content",
       "source": "miniflux"
+    },
+    {
+      "domains": [
+        "phpstan.org"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -3989,6 +4117,30 @@ var WEB_READER_RULES = {
       "selector": "article.story",
       "source": "miniflux",
       "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
+        "plantegg.github.io"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
+        "plicara.ai"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
+        "postgresql.org"
+      ],
+      "selector": "#pgContentWrap",
+      "source": "local",
+      "fixedAt": "2026-12-25"
     },
     {
       "domains": [
@@ -4027,6 +4179,14 @@ var WEB_READER_RULES = {
     },
     {
       "domains": [
+        "rust-analyzer.github.io"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
         "slate.fr"
       ],
       "selector": ".field-items",
@@ -4038,6 +4198,14 @@ var WEB_READER_RULES = {
       ],
       "selector": "div#cc-comicbody, div#aftercomic",
       "source": "miniflux"
+    },
+    {
+      "domains": [
+        "spritely.institute"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -4061,6 +4229,14 @@ var WEB_READER_RULES = {
       ],
       "selector": "img#comic-image, div#info-frame.tab-content-area",
       "source": "miniflux"
+    },
+    {
+      "domains": [
+        "techcentral.co.za"
+      ],
+      "selector": "article",
+      "source": "local",
+      "fixedAt": "2026-12-24"
     },
     {
       "domains": [
@@ -4104,6 +4280,14 @@ var WEB_READER_RULES = {
       ],
       "selector": "article.post-content",
       "source": "miniflux"
+    },
+    {
+      "domains": [
+        "uber.com"
+      ],
+      "selector": "main",
+      "source": "local",
+      "fixedAt": "2026-12-24"
     },
     {
       "source": "local",
@@ -4150,6 +4334,14 @@ var WEB_READER_RULES = {
     },
     {
       "domains": [
+        "webtechie.be"
+      ],
+      "selector": "main",
+      "source": "local",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
         "webtoons.com"
       ],
       "selector": ".viewer_img,p.author_text",
@@ -4168,6 +4360,14 @@ var WEB_READER_RULES = {
       ],
       "selector": "article.single-page__content",
       "source": "miniflux",
+      "fixedAt": "2026-12-24"
+    },
+    {
+      "domains": [
+        "zed.dev"
+      ],
+      "selector": "main",
+      "source": "local",
       "fixedAt": "2026-12-24"
     },
     {
