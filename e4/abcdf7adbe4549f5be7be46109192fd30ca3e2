@@ -1,0 +1,37 @@
+test/core.test.mjs
+  s_13e2c9bbbb5af8::t_c8946937ce0795 169
+  s_13e2c9bbbb5af8::t_268c523dd8219c 137-168,170-173
+src/core/prepare.js
+  s_13e2c9bbbb5af8::t_c8946937ce0795 45,47-81
+  s_13e2c9bbbb5af8::t_6c5f3ba875e90a 33-43
+  s_13e2c9bbbb5af8::t_c80ef8fe3d42d7 44
+  s_13e2c9bbbb5af8::t_fa8dc91d4e980b 46
+src/core/markdown.js
+  s_13e2c9bbbb5af8::t_c8946937ce0795 1-2,126
+  s_13e2c9bbbb5af8::t_6c5f3ba875e90a 73-84,88-115,121-125,127-205
+  s_13e2c9bbbb5af8::t_5c877368e3298d 206
+skills/web-reader/SKILL.md
+  s_13e2c9bbbb5af8::t_6c5f3ba875e90a 65-67
+src/core/extract.js
+  s_13e2c9bbbb5af8::t_f88b3bb9e5a4f8 1
+  s_13e2c9bbbb5af8::t_6c5f3ba875e90a 76-79,168-170,191-192
+  s_13e2c9bbbb5af8::t_c8946937ce0795 91
+skills/web-reader/scripts/web-reader.js
+  s_13e2c9bbbb5af8::t_5d2b4f5bba3993 4456-4459,4471,4548-4550,4571-4572,4586,4657-4668,4672-4699,4705-4790,4833-4881
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e4abcdf7adbe4549f5be7be46109192fd30ca3e2",
+  "prompts": {},
+  "sessions": {
+    "s_13e2c9bbbb5af8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab37-a19e-76d1-942d-68164cfafc32",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
