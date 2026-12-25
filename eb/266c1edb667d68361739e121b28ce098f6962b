@@ -1,0 +1,19 @@
+scripts/lib/cdp.js
+  s_13e2c9bbbb5af8::t_4fa626c04ef7a5 293
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb266c1edb667d68361739e121b28ce098f6962b",
+  "prompts": {},
+  "sessions": {
+    "s_13e2c9bbbb5af8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab37-a19e-76d1-942d-68164cfafc32",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
