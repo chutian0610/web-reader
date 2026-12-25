@@ -1,0 +1,25 @@
+test/core.test.mjs
+  s_13e2c9bbbb5af8::t_83655715ff6a62 80,99-113,133-134
+  s_13e2c9bbbb5af8::t_6b1552ae64ca13 1-79,81,83-98,114-132,135-136
+  s_13e2c9bbbb5af8::t_e3e3d2891cfd4a 82
+package.json
+  s_13e2c9bbbb5af8::t_6b1552ae64ca13 10
+src/node/adapter.js
+  s_13e2c9bbbb5af8::t_cb26531b7b8cea 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8baa3d1837c4e04be6a0d37c957b0e007429fa90",
+  "prompts": {},
+  "sessions": {
+    "s_13e2c9bbbb5af8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab37-a19e-76d1-942d-68164cfafc32",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
