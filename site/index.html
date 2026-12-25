@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>web-reader — AI Agent 的网页阅读模式</title>
+  <meta name="description" content="web-reader 把浏览器当前页面抽成干净的 Markdown 正文，用站点规则和 Mozilla Readability 降低 AI Agent 的 token 消耗。">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #07111f;
+      --surface: rgba(255, 255, 255, .06);
+      --border: rgba(255, 255, 255, .12);
+      --text: #e8eef7;
+      --muted: #9cabbd;
+      --accent: #67e8f9;
+      --accent-2: #a78bfa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(103, 232, 249, .16), transparent 28rem),
+        radial-gradient(circle at 88% 8%, rgba(167, 139, 250, .14), transparent 26rem),
+        var(--background);
+      color: var(--text);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    main, header, footer { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 1.6rem 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: .65rem; font-weight: 700; font-size: 1.1rem; }
+    .brand-mark {
+      width: 34px; height: 34px;
+      display: grid; place-items: center;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04101d;
+    }
+    nav { display: flex; gap: 1.4rem; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--text); }
+
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: .65rem 1.1rem; border-radius: 999px; text-decoration: none;
+      border: 1px solid var(--border); color: var(--text); white-space: nowrap;
+    }
+    .button.primary {
+      border: 0;
+      background: linear-gradient(135deg, #22d3ee, #8b5cf6);
+      color: #04101d; font-weight: 650;
+    }
+    .button:hover { transform: translateY(-1px); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 3rem;
+      align-items: center;
+      padding: 4rem 0 3.5rem;
+    }
+    .eyebrow {
+      display: inline-flex; width: fit-content;
+      margin: 0 0 1.2rem; padding: .35rem .7rem;
+      border: 1px solid rgba(103, 232, 249, .35); border-radius: 999px;
+      color: var(--accent); font-size: .82rem;
+    }
+    h1 { margin: 0; max-width: 16em; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.08; letter-spacing: -.035em; }
+    .lead { margin: 1.4rem 0 2rem; max-width: 38em; color: var(--muted); font-size: 1.05rem; }
+    .actions { display: flex; gap: .9rem; flex-wrap: wrap; }
+
+    .terminal {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(4, 13, 24, .82);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+    .terminal-header {
+      display: flex; align-items: center; gap: .45rem;
+      padding: .8rem 1rem; border-bottom: 1px solid var(--border);
+      color: var(--muted); font-size: .82rem;
+    }
+    .terminal-header span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.22); }
+    pre {
+      margin: 0; padding: 1.25rem;
+      overflow: auto; color: #dbeafe; font-size: .9rem; line-height: 1.7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .metrics {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      margin: 2rem 0 4rem;
+    }
+    .metric { padding: 1.5rem; border-left: 1px solid var(--border); }
+    .metric:first-child { border-left: 0; }
+    .metric-value { font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .metric-label { color: var(--muted); font-size: .9rem; }
+
+    section { padding: 3.5rem 0; scroll-margin-top: 2rem; }
+    h2 { margin: 0 0 .9rem; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -.025em; }
+    .section-lead { margin: 0 auto 2.5rem; max-width: 46em; color: var(--muted); }
+
+    .cards {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .card {
+      min-height: 10.5rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border); border-radius: 16px;
+      background: var(--surface);
+    }
+    .card h3 { margin: 0 0 .6rem; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .pipeline {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .step {
+      position: relative;
+      padding: 1.3rem;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(4, 13, 24, .45);
+    }
+    .step-number { color: var(--accent-2); font-weight: 700; }
+    .step strong { display: block; margin-top: .45rem; }
+    .step span { color: var(--muted); font-size: .92rem; }
+
+    .boundary {
+      padding: 1.2rem 1.35rem;
+      border-left: 3px solid var(--accent);
+      background: rgba(103, 232, 249, .08);
+      color: #d9e4f2;
+    }
+
+    footer {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 2rem 0 2.6rem; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: .88rem;
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .metric:nth-child(3) { border-left: 0; }
+      .metric:nth-child(n+3) { border-top: 1px solid var(--border); }
+      .cards, .pipeline { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top" style="color: inherit; text-decoration: none;">
+      <span class="brand-mark">W</span>
+      web-reader
+    </a>
+    <nav aria-label="页面导航">
+      <a href="#features">特性</a>
+      <a href="#workflow">工作流</a>
+      <a href="#rules">规则</a>
+      <a href="#install">安装</a>
+    </nav>
+    <a class="button" href="https://github.com" id="repo-link">GitHub 仓库</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Browser-native extraction</p>
+        <h1>让 Agent 读取网页，而不是整页 DOM。</h1>
+        <p class="lead">
+          web-reader 把当前页面交给 Firefox Reader Mode 同源的抽取算法，
+          去掉导航、广告、侧栏和评论区，只返回结构化 Markdown。
+          命中站点规则时走确定性选择器，未命中时由 Readability 识别并返回告警。
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#install">查看安装方式</a>
+          <a class="button" href="#rules">规则巡检</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="返回结果示例">
+        <div class="terminal-header"><span></span><span></span><span></span>web-reader result</div>
+<pre>{
+  "ok": true,
+  "mode": "selector",
+  "title": "Article title",
+  "markdown": "## Introduction\n\n...",
+  "textLength": 8168,
+  "imageCount": 9,
+  "truncated": false,
+  "warnings": []
+}</pre>
+      </div>
+    </section>
+
+    <div class="metrics">
+      <div class="metric"><div class="metric-value">87</div><div class="metric-label">覆盖域名</div></div>
+      <div class="metric"><div class="metric-value">54</div><div class="metric-label">Miniflux 规则</div></div>
+      <div class="metric"><div class="metric-value">31</div><div class="metric-label">阅读列表规则</div></div>
+      <div class="metric"><div class="metric-value">2</div><div class="metric-label">渲染后规则</div></div>
+    </div>
+
+    <section id="features">
+      <h2>为什么 Agent 需要阅读模式</h2>
+      <p class="section-lead">
+        无障碍树适合操作页面，不适合阅读长文。web-reader 在浏览器内完成抽取，
+        避免把导航和页脚一起送进模型上下文。
+      </p>
+      <div class="cards">
+        <article class="card">
+          <h3>确定性优先</h3>
+          <p>命中站点规则时使用人工维护的选择器，返回 <code>mode: selector</code>，结果不随启发式漂移。</p>
+        </article>
+        <article class="card">
+          <h3>通用识别兜底</h3>
+          <p>未命中规则时交给 Mozilla Readability；规则失效会回退并通过 <code>warnings</code> 明确提示。</p>
+        </article>
+        <article class="card">
+          <h3>Markdown 保真</h3>
+          <p>保留标题层级、列表、表格、链接、图片和代码块语言，减少二次整理成本。</p>
+        </article>
+        <article class="card">
+          <h3>运行时零网络依赖</h3>
+          <p>Readability、Turndown 和规则集内置在单文件脚本里，不在页面运行时请求外部资源。</p>
+        </article>
+        <article class="card">
+          <h3>登录态可用</h3>
+          <p>技能复用用户当前浏览器上下文，适合已登录的文章页、文档站和内部页面。</p>
+        </article>
+        <article class="card">
+          <h3>可解释结果</h3>
+          <p>返回抽取模式、命中规则、字符数、图片数、截断状态、告警和 iframe 候选。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>抽取工作流</h2>
+      <p class="section-lead">四条路径让结果边界清楚：先规则，后通用识别，最终始终说明内容从哪里来。</p>
+      <div class="pipeline">
+        <div class="step"><div class="step-number">01</div><strong>注入脚本</strong><span>把单文件脚本注入当前浏览器页面。</span></div>
+        <div class="step"><div class="step-number">02</div><strong>预处理</strong><span>剔除导航、侧栏、广告、评论区等噪音。</span></div>
+        <div class="step"><div class="step-number">03</div><strong>正文抽取</strong><span>优先匹配站点规则，否则交给 Readability。</span></div>
+        <div class="step"><div class="step-number">04</div><strong>返回 Markdown</strong><span>输出正文、元信息、模式和可信度告警。</span></div>
+      </div>
+    </section>
+
+    <section id="rules">
+      <h2>站点规则与巡检</h2>
+      <p class="section-lead">
+        规则集分三类来源：<code>miniflux</code> 54 条、<code>local</code> 31 条、
+        <code>local-rendered</code> 2 条。<code>browserOnly</code> 规则只在渲染后的 DOM 中验证，
+        巡检报告会单独标出，而不是混入腐化规则。
+      </p>
+      <div class="boundary">
+        站点会改版，规则会腐化。新增或修正规则后运行 <code>npm run rules:check</code>；
+        报告中的反爬拦截不是规则失败，而是 Node 侧巡检的边界。
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>安装</h2>
+      <p class="section-lead">技能本体就是 <code>skills/web-reader</code> 目录；可以安装，也可以软链到本地技能目录。</p>
+      <div class="terminal">
+        <div class="terminal-header"><span></span><span></span><span></span>install</div>
+<pre># 通过 skills CLI 安装
+npx skills add &lt;owner&gt;/web-reader --skill web-reader -a codex -g
+
+# 本地开发：改代码即时生效
+ln -s "$PWD/skills/web-reader" ~/.agents/skills/web-reader</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>MIT License · 运行时零网络依赖</span>
+    <span>为 Codex、Claude Code、OpenCode 和 Cursor 等 Agent 设计</span>
+  </footer>
+
+  <script>
+    const host = location.hostname;
+    const project = host.endsWith(".github.io") ? location.pathname.split("/")[1] || "web-reader" : "web-reader";
+    const owner = host.endsWith(".github.io") ? host.split(".")[0] : "";
+    if (owner) document.getElementById("repo-link").href = `https://github.com/${owner}/${project}`;
+  </script>
+</body>
+</html>
