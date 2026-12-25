@@ -1,0 +1,42 @@
+skills/web-reader/scripts/web-reader.js
+  s_13e2c9bbbb5af8::t_c2fc822232bfe5 3802-3805,3850-3857,3872-3879,3925-3932,3947-3962,3992-3999,4016-4023,4031-4046,4090-4097,4105-4112,4121-4143
+  s_13e2c9bbbb5af8::t_f9cd4352ed927f 3731-3738,3767-3790,3798-3801,4144,4180-4187,4202-4209,4233-4240,4284-4291,4335-4342,4365-4372
+rules/sites.json
+  s_13e2c9bbbb5af8::t_8b19ff130e4fa5 75,414
+  s_13e2c9bbbb5af8::t_a89970585fb0ff 77,416
+  s_13e2c9bbbb5af8::t_4549cef3e192ab 72-74
+  s_13e2c9bbbb5af8::t_648f2de6edb9f1 76
+  s_13e2c9bbbb5af8::t_0b8924ed1d3cc1 78
+  s_13e2c9bbbb5af8::t_60308ae0b996b7 411-413
+  s_13e2c9bbbb5af8::t_2c927d3b39ac70 415
+  s_13e2c9bbbb5af8::t_13855b7884a0f8 417
+package.json
+  s_13e2c9bbbb5af8::t_64c8cd1fcb12bd 15
+  s_13e2c9bbbb5af8::t_8b19ff130e4fa5 16
+rules/samples.json
+  s_fa9c4a7beae730::t_7d8a332f198188 28-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "342499786caa433c92e0b18bf1e5d3b4dcc405ab",
+  "prompts": {},
+  "sessions": {
+    "s_13e2c9bbbb5af8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab37-a19e-76d1-942d-68164cfafc32",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    },
+    "s_fa9c4a7beae730": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a292-0d91-7270-a19d-012a30a1a527",
+        "model": "minimax-cn/MiniMax-M3.1-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
