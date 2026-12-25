@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "build": "./scripts/build.sh",
-    "test": "node --test test/unit.test.mjs",
+    "test": "node --test test/core.test.mjs test/unit.test.mjs",
     "test:live": "node --test test/live.test.mjs",
     "test:browser": "node scripts/test-browser.mjs",
     "rules:check": "node scripts/rules-check.mjs",

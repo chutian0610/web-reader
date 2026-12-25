@@ -4,6 +4,8 @@ import { Window } from 'happy-dom';
 import { defaultOptions, extractDocument } from '../core/extract.js';
 import { loadVendors, repoRoot } from './vendor.js';
 
+export { loadVendors };
+
 let rulesCache = null;
 
 export function loadRules() {
