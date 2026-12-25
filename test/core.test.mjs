@@ -134,3 +134,40 @@ test('forced containers respect text inclusion and character limits', () => {
   assert.ok(result.textLength > 80);
   assert.ok(!result.markdown.includes('navigation'));
 });
+
+test('figures become portable Markdown media and decorative icons are removed', () => {
+  const html =
+    '<html><body><div class="article">' +
+    '<a href="/docs"><img src="/icons/external-link.svg"></a>' +
+    '<img src="/icons/heading-link.svg" width="16" height="16">' +
+    '<figure>' +
+    '<img src="/architecture.png" alt="Architecture">' +
+    '<figcaption>Diagram of the architecture.</figcaption>' +
+    '</figure>' +
+    '<figure>' +
+    '<video controls><source src="/clip.mp4" type="video/mp4"></video>' +
+    '<figcaption>Gameplay recording.</figcaption>' +
+    '</figure>' +
+    '<figure>' +
+    '<audio controls><source src="/sound.mp3" type="audio/mpeg"></audio>' +
+    '<figcaption>Sound sample.</figcaption>' +
+    '</figure>' +
+    '<figure><img src="/photo.png"><figcaption>Photo caption.</figcaption></figure>' +
+    '</div></body></html>';
+  const result = extractHtml(html, {
+    url: 'https://media.example/post',
+    container: '.article'
+  });
+
+  assert.match(result.markdown, /!\[Architecture\]\(https:\/\/media\.example\/architecture\.png\)/);
+  assert.match(result.markdown, /\*Diagram of the architecture\.\*/);
+  assert.match(result.markdown, /\[Video\]\(https:\/\/media\.example\/clip\.mp4\)/);
+  assert.match(result.markdown, /\*Gameplay recording\.\*/);
+  assert.match(result.markdown, /\[Audio\]\(https:\/\/media\.example\/sound\.mp3\)/);
+  assert.match(result.markdown, /!\[Photo caption\.\]\(https:\/\/media\.example\/photo\.png\)/);
+  assert.doesNotMatch(result.markdown, /<figure|<video|<audio|<figcaption/);
+  assert.doesNotMatch(result.markdown, /external-link\.svg|heading-link\.svg|\[\]\(https:\/\/media\.example\/docs\)/);
+  assert.equal(result.imageCount, 2);
+  assert.equal(result.videoCount, 1);
+  assert.equal(result.audioCount, 1);
+});

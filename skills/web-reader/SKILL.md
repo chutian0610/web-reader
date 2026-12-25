@@ -62,7 +62,9 @@ const result = await page.evaluate('window.__webReaderResult');
 | `title` / `byline` / `excerpt` / `publishedTime` | 文章元信息 |
 | `markdown` | 正文 Markdown，保留代码块语言、标题层级、列表、表格、链接、图片 |
 | `textLength` | 正文纯文本长度，用于判断抽没抽到东西 |
-| `imageCount` | 图片数量 |
+| `imageCount` | 输出 Markdown 中的图片数量；装饰性小图标不计入 |
+| `videoCount` | 输出 Markdown 中的视频链接数量 |
+| `audioCount` | 输出 Markdown 中的音频链接数量 |
 | `extractedAt` | 抽取时刻（ISO 8601） |
 | `truncated` | 是否因 `maxChars` 被截断 |
 | `warnings` | 告警（如「规则命中但内容过少，已回退」） |

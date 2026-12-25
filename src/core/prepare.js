@@ -30,6 +30,55 @@ export function normaliseImages(doc) {
     image.removeAttribute('sizes');
     image.removeAttribute('loading');
   }
+
+  for (const media of doc.querySelectorAll('video, audio')) {
+    if (media.getAttribute('src')) {
+      continue;
+    }
+    const source = media.querySelector('source[src]');
+    if (source) {
+      media.setAttribute('src', source.getAttribute('src'));
+    }
+  }
+
+  return doc;
+}
+
+function numericSize(value) {
+  const size = Number.parseFloat(value);
+  return Number.isFinite(size) ? size : 0;
+}
+
+export function isDecorativeImage(node) {
+  const src = node.getAttribute('src') || '';
+  const alt = node.getAttribute('alt') || '';
+  const iconPattern =
+    /(^|\/)(external[-_ ]?link|heading[-_ ]?link|permalink|anchor|new[-_ ]?window|open[-_ ]?in[-_ ]?new|link[-_ ]?icon|icon[-_ ]?link)([-_.@][^\/]*)?\.(svg|png|webp|gif|jpe?g)$/i;
+  if (iconPattern.test(src)) {
+    return true;
+  }
+  if (alt) {
+    return false;
+  }
+  if (node.getAttribute('aria-hidden') === 'true') {
+    return true;
+  }
+  const width = numericSize(node.getAttribute('width') || node.width || node.clientWidth);
+  const height = numericSize(node.getAttribute('height') || node.height || node.clientHeight);
+  return width > 0 && height > 0 && width <= 32 && height <= 32;
+}
+
+export function removeDecorativeImages(doc) {
+  for (const image of Array.from(doc.querySelectorAll('img'))) {
+    if (!isDecorativeImage(image)) {
+      continue;
+    }
+    const anchor = image.closest('a');
+    image.remove();
+    if (anchor && !(anchor.textContent || '').trim() && !anchor.querySelector('video, audio, figure')) {
+      anchor.remove();
+    }
+  }
   return doc;
 }
 

@@ -1,4 +1,4 @@
-import { absolutize, normaliseImages, stripAnchorLinks, stripNoise } from './prepare.js';
+import { absolutize, normaliseImages, removeDecorativeImages, stripAnchorLinks, stripNoise } from './prepare.js';
 import { matchRule, ruleContent } from './rules.js';
 import { toMarkdown } from './markdown.js';
 
@@ -73,6 +73,10 @@ function truncate(text, maxChars) {
   return { text: text.slice(0, maxChars), truncated: true };
 }
 
+function countMarkdownMedia(markdown, pattern) {
+  return (markdown.match(pattern) || []).length;
+}
+
 export function extractDocument(doc, options) {
   const opts = Object.assign({}, DEFAULT_OPTIONS, options || {});
   const url = opts.url || doc.baseURI || '';
@@ -84,8 +88,7 @@ export function extractDocument(doc, options) {
   }
   stripNoise(doc, opts.dropSelectors);
   stripAnchorLinks(doc);
-  const imageCount = doc.querySelectorAll('img').length;
-
+  removeDecorativeImages(doc);
   const rule = opts.rules ? matchRule(opts.rules, url) : null;
   if (rule && rule.strip) {
     stripNoise(doc, rule.strip);
@@ -162,6 +165,9 @@ export function extractDocument(doc, options) {
   }
 
   const markdown = toMarkdown(article.content || '');
+  const imageCount = countMarkdownMedia(markdown, /(?:^|\s)!\[[^\]]*\]\([^)]*\)/g);
+  const videoCount = countMarkdownMedia(markdown, /\[Video\]\([^)]*\)/g);
+  const audioCount = countMarkdownMedia(markdown, /\[Audio\]\([^)]*\)/g);
   const text = (article.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
   const markdownResult = truncate(markdown, opts.maxChars);
   const textResult = truncate(text, opts.maxChars);
@@ -182,6 +188,8 @@ export function extractDocument(doc, options) {
     markdownLength: markdown.length,
     textLength: text.length,
     imageCount,
+    videoCount,
+    audioCount,
     truncated: markdownResult.truncated,
     extractedAt: new Date().toISOString(),
     warnings

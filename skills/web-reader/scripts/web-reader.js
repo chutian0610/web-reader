@@ -4453,6 +4453,10 @@ function truncate(text, maxChars) {
   return { text: text.slice(0, maxChars), truncated: true };
 }
 
+function countMarkdownMedia(markdown, pattern) {
+  return (markdown.match(pattern) || []).length;
+}
+
 function extractDocument(doc, options) {
   const opts = Object.assign({}, DEFAULT_OPTIONS, options || {});
   const url = opts.url || doc.baseURI || '';
@@ -4464,8 +4468,7 @@ function extractDocument(doc, options) {
   }
   stripNoise(doc, opts.dropSelectors);
   stripAnchorLinks(doc);
-  const imageCount = doc.querySelectorAll('img').length;
-
+  removeDecorativeImages(doc);
   const rule = opts.rules ? matchRule(opts.rules, url) : null;
   if (rule && rule.strip) {
     stripNoise(doc, rule.strip);
@@ -4542,6 +4545,9 @@ function extractDocument(doc, options) {
   }
 
   const markdown = toMarkdown(article.content || '');
+  const imageCount = countMarkdownMedia(markdown, /(?:^|\s)!\[[^\]]*\]\([^)]*\)/g);
+  const videoCount = countMarkdownMedia(markdown, /\[Video\]\([^)]*\)/g);
+  const audioCount = countMarkdownMedia(markdown, /\[Audio\]\([^)]*\)/g);
   const text = (article.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
   const markdownResult = truncate(markdown, opts.maxChars);
   const textResult = truncate(text, opts.maxChars);
@@ -4562,6 +4568,8 @@ function extractDocument(doc, options) {
     markdownLength: markdown.length,
     textLength: text.length,
     imageCount,
+    videoCount,
+    audioCount,
     truncated: markdownResult.truncated,
     extractedAt: new Date().toISOString(),
     warnings
@@ -4574,6 +4582,7 @@ function extractDocument(doc, options) {
   }
   return result;
 }
+
 
 function createTurndown() {
   const service = new TurndownService({
@@ -4645,21 +4654,138 @@ function createTurndown() {
   service.addRule('webReaderImage', {
     filter: 'img',
     replacement: function (content, node) {
-      const alt = node.getAttribute('alt') || '';
-      const src = node.getAttribute('src') || '';
-      const title = node.getAttribute('title') || '';
-      if (!src) {
-        return alt ? '\n\n' + alt + '\n\n' : '';
-      }
-      return '\n\n![' + alt + '](' + src + (title ? ' "' + title + '"' : '') + ')\n\n';
+      const image = imageMarkdown(node);
+      return image ? '\n\n' + image + '\n\n' : '';
     }
   });
 
-  service.keep(function (node) {
-    return node.nodeName === 'FIGURE' || node.nodeName === 'FIGCAPTION';
+  service.addRule('webReaderFigure', {
+    filter: function (node) {
+      return node.nodeName === 'FIGURE';
+    },
+    replacement: function (content, node) {
+      const blocks = figureMarkdown(node);
+      return blocks.length ? '\n\n' + blocks.join('\n\n') + '\n\n' : content;
+    }
+  });
+
+  service.addRule('webReaderVideo', {
+    filter: function (node) {
+      return node.nodeName === 'VIDEO';
+    },
+    replacement: function (content, node) {
+      const src = mediaSource(node);
+      return src ? '\n\n[Video](' + markdownUrl(src) + ')\n\n' : '';
+    }
+  });
+
+  service.addRule('webReaderAudio', {
+    filter: function (node) {
+      return node.nodeName === 'AUDIO';
+    },
+    replacement: function (content, node) {
+      const src = mediaSource(node);
+      return src ? '\n\n[Audio](' + markdownUrl(src) + ')\n\n' : '';
+    }
+  });
+
+  service.addRule('webReaderFigcaption', {
+    filter: function (node) {
+      return node.nodeName === 'FIGCAPTION' && !node.closest('figure');
+    },
+    replacement: function (content, node) {
+      const caption = normaliseText(node.textContent || '');
+      return caption ? '\n\n*' + escapeMarkdownText(caption) + '*\n\n' : '';
+    }
   });
 
   return service;
+}
+
+function normaliseText(value) {
+  return (value || '').replace(/\s+/g, ' ').trim();
+}
+
+function escapeMarkdownText(value) {
+  return (value || '').replace(/([\\`*_{}[\]()#+<>|-])/g, '\\$1');
+}
+
+function markdownUrl(value) {
+  return (value || '')
+    .replace(/ /g, '%20')
+    .replace(/\(/g, '%28')
+    .replace(/\)/g, '%29');
+}
+
+function mediaSource(node) {
+  if (!node) {
+    return '';
+  }
+  const direct = node.getAttribute('src') || '';
+  if (direct) {
+    return direct;
+  }
+  if (node.nodeName === 'PICTURE') {
+    const source = node.querySelector('source[srcset]');
+    const candidate = (source?.getAttribute('srcset') || '').split(',')[0] || '';
+    return candidate.trim().split(/\s+/)[0] || '';
+  }
+  const source = node.querySelector('source[src]');
+  return source?.getAttribute('src') || '';
+}
+
+function imageMarkdown(node) {
+  const src = node.getAttribute('src') || mediaSource(node.parentElement);
+  if (!src || isDecorativeImage(node)) {
+    return '';
+  }
+  const alt = normaliseText(node.getAttribute('alt') || '');
+  const title = node.getAttribute('title') || '';
+  const titleSuffix = title ? ' "' + title.replace(/"/g, '\\"') + '"' : '';
+  return '![' + escapeMarkdownText(alt) + '](' + markdownUrl(src) + titleSuffix + ')';
+}
+
+function figureMarkdown(node) {
+  const caption = normaliseText(node.querySelector('figcaption')?.textContent || '');
+  const media = Array.from(node.querySelectorAll('img, video, audio'));
+  const blocks = [];
+  const described = [];
+
+  for (const item of media) {
+    if (item.nodeName === 'IMG') {
+      const image = imageMarkdown(item);
+      if (!image) {
+        continue;
+      }
+      const alt = normaliseText(item.getAttribute('alt') || '');
+      blocks.push(image);
+      described.push({ type: 'image', label: alt });
+      continue;
+    }
+
+    const src = mediaSource(item);
+    if (!src) {
+      continue;
+    }
+    const label = item.nodeName === 'VIDEO' ? 'Video' : 'Audio';
+    blocks.push('[' + label + '](' + markdownUrl(src) + ')');
+    described.push({ type: item.nodeName === 'VIDEO' ? 'video' : 'audio', label });
+  }
+
+  if (!blocks.length) {
+    return [];
+  }
+
+  if (caption) {
+    const escapedCaption = escapeMarkdownText(caption);
+    if (described.length === 1 && described[0].type === 'image' && !described[0].label) {
+      blocks[0] = blocks[0].replace(/^!\[\]/, '![' + escapedCaption + ']');
+    } else {
+      blocks.push('*' + escapedCaption + '*');
+    }
+  }
+
+  return blocks;
 }
 
 function toMarkdown(html) {
@@ -4703,6 +4829,55 @@ function normaliseImages(doc) {
     image.removeAttribute('srcset');
     image.removeAttribute('sizes');
     image.removeAttribute('loading');
+  }
+
+  for (const media of doc.querySelectorAll('video, audio')) {
+    if (media.getAttribute('src')) {
+      continue;
+    }
+    const source = media.querySelector('source[src]');
+    if (source) {
+      media.setAttribute('src', source.getAttribute('src'));
+    }
+  }
+
+  return doc;
+}
+
+function numericSize(value) {
+  const size = Number.parseFloat(value);
+  return Number.isFinite(size) ? size : 0;
+}
+
+function isDecorativeImage(node) {
+  const src = node.getAttribute('src') || '';
+  const alt = node.getAttribute('alt') || '';
+  const iconPattern =
+    /(^|\/)(external[-_ ]?link|heading[-_ ]?link|permalink|anchor|new[-_ ]?window|open[-_ ]?in[-_ ]?new|link[-_ ]?icon|icon[-_ ]?link)([-_.@][^\/]*)?\.(svg|png|webp|gif|jpe?g)$/i;
+  if (iconPattern.test(src)) {
+    return true;
+  }
+  if (alt) {
+    return false;
+  }
+  if (node.getAttribute('aria-hidden') === 'true') {
+    return true;
+  }
+  const width = numericSize(node.getAttribute('width') || node.width || node.clientWidth);
+  const height = numericSize(node.getAttribute('height') || node.height || node.clientHeight);
+  return width > 0 && height > 0 && width <= 32 && height <= 32;
+}
+
+function removeDecorativeImages(doc) {
+  for (const image of Array.from(doc.querySelectorAll('img'))) {
+    if (!isDecorativeImage(image)) {
+      continue;
+    }
+    const anchor = image.closest('a');
+    image.remove();
+    if (anchor && !(anchor.textContent || '').trim() && !anchor.querySelector('video, audio, figure')) {
+      anchor.remove();
+    }
   }
   return doc;
 }
