@@ -290,7 +290,7 @@ async function startChrome({ executablePath, headed = false, timeoutMs = 15000 }
           }, 1000).unref();
         });
       }
-      await rm(profile, { recursive: true, force: true });
+      await rm(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
     }
   };
 }
