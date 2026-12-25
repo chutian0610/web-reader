@@ -1,0 +1,28 @@
+README.md
+  s_13e2c9bbbb5af8::t_8f974ea4337a20 20-27,57,72,74-76,83-88,93-98
+  s_13e2c9bbbb5af8::t_bfc01e3f5f92b0 53,106-107
+  s_13e2c9bbbb5af8::t_22679699380a46 99
+site/index.html
+  s_13e2c9bbbb5af8::t_8f974ea4337a20 1-304
+.github/workflows/deploy-pages.yml
+  s_13e2c9bbbb5af8::t_8f974ea4337a20 1-37
+docs/rules-status.md
+  s_13e2c9bbbb5af8::t_e795840d26a0d9 3,15-30
+  s_13e2c9bbbb5af8::t_a49e6da0bcd2b7 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b051ba6db1ce796b56f2c7a2d25dab1542fb76bd",
+  "prompts": {},
+  "sessions": {
+    "s_13e2c9bbbb5af8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab37-a19e-76d1-942d-68164cfafc32",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
