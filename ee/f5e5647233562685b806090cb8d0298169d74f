@@ -1,0 +1,19 @@
+.github/workflows/ci.yml
+  s_13e2c9bbbb5af8::t_55330570e7a83e 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eef5e5647233562685b806090cb8d0298169d74f",
+  "prompts": {},
+  "sessions": {
+    "s_13e2c9bbbb5af8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab37-a19e-76d1-942d-68164cfafc32",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chutian0610 <victorchu0610@outlook.com>"
+    }
+  }
+}
